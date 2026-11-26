@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sona — Curated Album Discovery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container">
+      <a href="#top" class="brand">SONA <span class="brand-badge">FM</span></a>
+      <ul class="nav-links">
+        <li><a href="#albums">Albums</a></li>
+        <li><a href="#artists">Artists</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="outline-btn small" aria-label="Toggle color theme">
+        LIGHT MODE
+      </button>
+    </nav>
+
+    <div class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">PURE SOUND &amp; CURATED DISCOVERY</p>
+        <h1>SONA</h1>
+        <p class="hero-tagline">
+          Sona connects listeners to timeless classics and emerging artists through pure sound and curated album discovery.
+        </p>
+        <a href="#albums" class="primary-btn">
+          <span>EXPLORE FEATURED ALBUMS</span>
+          <span>&#8599;</span>
+        </a>
+      </div>
+
+      <div class="hero-vinyl" aria-hidden="true">
+        <div class="vinyl-disc large-vinyl">
+          <div class="vinyl-label">
+            <span>SONA</span>
+            <small>33 &frac13; RPM</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="albums" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">CURATED ROTATION</p>
+          <h2>FEATURED ALBUMS</h2>
+        </div>
+        <p class="section-hint">Click any album sleeve to explore its 3-song album preview and listen.</p>
+      </div>
+
+      <div id="album-grid" class="album-grid"></div>
+
+      <div id="player-panel" class="player-panel" aria-live="polite">
+        <div class="player-visual">
+          <div id="active-vinyl" class="vinyl-disc player-vinyl">
+            <img id="player-cover-img" src="" alt="Selected album label" />
+            <div class="vinyl-spindle"></div>
+          </div>
+          <p id="now-playing-label" class="now-playing-text">Select a preview track to play</p>
+        </div>
+
+        <div class="player-tracks">
+          <div class="tracklist-header">
+            <div>
+              <p id="panel-artist-name" class="eyebrow">ARTIST</p>
+              <div class="title-row">
+                <h3 id="panel-album-title">Album Title</h3>
+                <span class="preview-badge">ALBUM PREVIEW</span>
+              </div>
+            </div>
+            <span id="panel-album-meta" class="meta-badge">2024 &bull; 3-Track Preview</span>
+          </div>
+
+          <ul id="tracklist" class="tracklist"></ul>
+
+          <div class="seek-row">
+            <span id="current-time" class="time-text">0:00</span>
+            <input
+              type="range"
+              id="seek-slider"
+              class="range-slider"
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+              aria-label="Seek song position"
+            />
+            <span id="total-duration" class="time-text">0:00</span>
+          </div>
+
+          <div class="audio-controls">
+            <div class="playback-buttons">
+              <button id="prev-btn" class="ctrl-btn" title="Previous Track">&#9664;&#9664;</button>
+              <button id="play-pause-btn" class="primary-btn small">PLAY</button>
+              <button id="next-btn" class="ctrl-btn" title="Next Track">&#9654;&#9654;</button>
+            </div>
+
+            <span id="audio-status" class="audio-status">Ready</span>
+
+            <div class="volume-control">
+              <button id="mute-btn" class="ctrl-btn icon-btn" title="Mute / Unmute" aria-label="Mute or unmute">
+                <svg id="vol-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+              <input
+                type="range"
+                id="volume-slider"
+                class="range-slider volume-slider"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+                aria-label="Volume"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artists" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ARTIST ARCHIVE</p>
+          <h2>FEATURED ARTISTS</h2>
+        </div>
+        <p class="section-hint">Open an artist profile to view biography and streaming links.</p>
+      </div>
+
+      <div id="artist-grid" class="artist-grid"></div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="contact-box">
+        <div class="contact-info">
+          <p class="eyebrow">INQUIRIES &amp; SUBMISSIONS</p>
+          <h2>STAY IN THE GROOVE</h2>
+          <p>
+            Have an emerging artist recommendation or album curation inquiry? Send a message to the Sona editorial desk.
+          </p>
+          <p class="contact-email"><strong>Email:</strong> hello@sona-discovery.example</p>
+        </div>
+
+        <form id="contact-form" class="contact-form">
+          <label for="sender-name">Your Name</label>
+          <input type="text" id="sender-name" placeholder="Alex Rivera" required />
+
+          <label for="sender-email">Email Address</label>
+          <input type="email" id="sender-email" placeholder="you@example.com" required />
+
+          <label for="sender-message">Message / Artist Recommendation</label>
+          <textarea id="sender-message" rows="3" placeholder="Tell us what you're listening to..." required></textarea>
+
+          <button type="submit" class="primary-btn">
+            <span>SEND MESSAGE</span>
+            <span>&#8594;</span>
+          </button>
+          <p id="form-feedback" class="form-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>SONA MUSIC DISCOVERY &copy; 2026</p>
+    <a href="#top">BACK TO TOP &uarr;</a>
+  </footer>
+
+  <div id="artist-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-artist-name">
+    <div class="modal-card">
+      <button id="close-modal-btn" class="close-btn" aria-label="Close artist details">&times;</button>
+      <div class="modal-body">
+        <img id="modal-artist-img" src="" alt="Artist portrait" class="modal-portrait" />
+        <div class="modal-details">
+          <p id="modal-artist-genre" class="eyebrow">GENRE</p>
+          <h3 id="modal-artist-name">Artist Name</h3>
+          <p id="modal-artist-bio" class="modal-bio"></p>
+
+          <p class="stream-heading">Listen on Streaming Platforms</p>
+          <div id="modal-streaming-links" class="streaming-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio-player"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
